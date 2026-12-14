@@ -208,11 +208,19 @@ function initUnitConverter() {
     // ==== CONVERSION ====
 
     function convert() {
-        let inpVal = Number(document.getElementById("from").value);
+        const inputValue = document.getElementById("from").value.trim();
         let inpOpt = document.getElementById("from-options").value;
         let outVal = document.getElementById("to");
         let outOpt = document.getElementById("to-options").value;
         let result = document.getElementById("result");
+
+        if (inputValue === "") {
+            outVal.value = "";
+            result.value = "Enter a value to convert";
+            return;
+        }
+
+        let inpVal = Number(inputValue);
         const fromName = units[currentCategory][inpOpt].name;
         const toName = units[currentCategory][outOpt].name;
 
