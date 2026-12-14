@@ -5,6 +5,7 @@ function getPrimeAnalyzerHTML() {
             <div class="prime-container">
                 <div class="prime-checker">
                     <h3>Check if Number is Prime</h3>
+                    <p>A prime number is greater than 1 and has exactly two factors: 1 and itself. For example, 7 is prime; 9 is not.</p>
                     <div class="input-group">
                         <input type="number" id="primeInput" placeholder="Enter a number">
                         <button class="btn-check" id="checkPrimeBtn">Check</button>
