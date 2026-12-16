@@ -47,6 +47,7 @@ function setMainInert(isInert) {
   else main.removeAttribute("inert");
 }
 
+
 export function showInfoModal(title, steps) {
   const overlay = document.getElementById("infoModalOverlay");
   const titleEl = document.getElementById("infoModalTitle");
@@ -66,20 +67,14 @@ export function showInfoModal(title, steps) {
     overlay.classList.remove("active");
   }
 
-  function overlayClick(e) {
+  if (closeBtn) closeBtn.onclick = closeModal;
+  if (gotItBtn) gotItBtn.onclick = closeModal;
+
+  overlay.onclick = function (e) {
     if (e.target === overlay) closeModal();
-  }
-
-  // ✅ { once: true } auto-removes the listener after first click
-  closeBtn?.addEventListener("click", closeModal, { once: true });
-  gotItBtn?.addEventListener("click", closeModal, { once: true });
-
-  // ✅ Clone the overlay to wipe any previously stacked overlayClick listeners
-  const newOverlay = overlay.cloneNode(false); // shallow clone keeps id/class
-  overlay.parentNode.replaceChild(newOverlay, overlay);
-  // Re-grab references after clone
-  // ... actually simpler: just track with a flag:
+  };
 }
+
 
 export function setupModalInfoButton(projectName) {
   currentProjectName = projectName;
