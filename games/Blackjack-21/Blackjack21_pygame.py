@@ -160,7 +160,10 @@ def main():
             game_state = "PLAYING"
         
             if calculate_score(player_cards) == 21:
-                result_msg = "BLACKJACK! You win!"
+                if calculate_score(dealer_cards) == 21:
+                    result_msg = "BOTH BLACKJACK! It's a push!"
+                else:
+                    result_msg = "BLACKJACK! You win!"
                 game_state = "GAME_OVER"
 
         # --- DRAWING THE SCREEN ---
