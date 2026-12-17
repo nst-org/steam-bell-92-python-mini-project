@@ -6,6 +6,10 @@ function getNumberSlidingPuzzleHTML() {
     return `
         <div class="project-content">
             <h2>🧩 Number Sliding Puzzle</h2>
+            <p class="puzzle-instructions">
+    Click a numbered tile next to the empty space or use the arrow keys.
+    Arrange the numbers from 1 to 8 in order, leaving the empty space at the bottom-right.
+</p>
 
             <div class="sliding-puzzle-container">
                 <div class="puzzle-stats">
