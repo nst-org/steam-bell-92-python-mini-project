@@ -1,3 +1,4 @@
+import math
 from typing import List, Optional
 
 def get_int(
@@ -56,6 +57,9 @@ def get_float(
                 print(error_empty)
                 continue
             val = float(val_str)
+            if not math.isfinite(val):
+                print(error_invalid)
+                continue
             if min_value is not None and val < min_value:
                 print(f"❌ Please enter a number greater than or equal to {min_value}.")
                 continue
