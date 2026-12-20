@@ -112,6 +112,7 @@ function getArmstrongHTML() {
             <div class="armstrong-container">
                 <h2>💎 Armstrong Number Checker</h2>
                 <p>Check if a number equals the sum of its digits raised to the power of number of digits</p>
+                <p>Example: 153 has 3 digits, and 1³ + 5³ + 3³ = 1 + 125 + 27 = 153, so it is an Armstrong number.</p>
                 
                 <div class="input-section">
                     <input type="number" id="armstrongNumber" placeholder="Enter a number" value="153">
